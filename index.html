@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verse of the Day</title>
+<meta name="description" content="Today's Verse of the Day from the Berean Standard Bible, powered by YouVersion Platform.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #e8a0b4;
+    --blush: #fbe3e8;
+    --lavender: #cdb8e8;
+    --sage: #a9c9a4;
+    --cream: #fffaf5;
+    --ink: #4a3b47;
+    --gold: #c9a15b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 15% 20%, #fde6ee 0, transparent 45%),
+      radial-gradient(circle at 85% 15%, #e6dcf7 0, transparent 40%),
+      radial-gradient(circle at 80% 90%, #dcefd9 0, transparent 45%),
+      radial-gradient(circle at 10% 90%, #fff0d9 0, transparent 40%),
+      var(--cream);
+    background-attachment: fixed;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 100vh; padding: 2rem 1.25rem; overflow-x: hidden; position: relative;
+  }
+
+  /* Corner florals */
+  .flora { position: fixed; width: min(42vw, 320px); height: auto; opacity: .9; pointer-events: none; z-index: 0; }
+  .tl { top: -20px; left: -20px; }
+  .tr { top: -20px; right: -20px; transform: scaleX(-1); }
+  .bl { bottom: -20px; left: -20px; transform: scaleY(-1); }
+  .br { bottom: -20px; right: -20px; transform: scale(-1,-1); }
+
+  /* Falling petals */
+  .petal {
+    position: fixed; top: -30px; width: 14px; height: 18px; z-index: 0; pointer-events: none;
+    background: var(--rose); opacity: .55;
+    border-radius: 80% 0 80% 0;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    0%   { transform: translateY(-5vh) translateX(0) rotate(0deg); }
+    50%  { transform: translateY(55vh) translateX(40px) rotate(180deg); }
+    100% { transform: translateY(110vh) translateX(-20px) rotate(360deg); }
+  }
+
+  main { position: relative; z-index: 1; width: 100%; max-width: 720px; text-align: center; }
+
+  .eyebrow { font-family: "Pinyon Script", cursive; font-size: clamp(2rem, 6vw, 3rem); color: var(--rose); }
+  .date { letter-spacing: .3em; text-transform: uppercase; font-size: .85rem; color: #8b7a88; margin-top: .25rem; }
+
+  .card {
+    margin: 1.75rem auto 0;
+    padding: clamp(2rem, 6vw, 3.5rem) clamp(1.5rem, 6vw, 3.5rem);
+    background: rgba(255,255,255,.72);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(201,161,91,.35);
+    border-radius: 28px;
+    box-shadow: 0 20px 60px rgba(200,140,170,.25), inset 0 0 0 6px rgba(255,255,255,.6);
+    position: relative;
+  }
+  .card::before, .card::after {
+    content: "✿"; position: absolute; color: var(--lavender); font-size: 1.6rem;
+    background: var(--cream); padding: 0 .5rem; left: 50%; transform: translateX(-50%);
+  }
+  .card::before { top: -.9rem; }
+  .card::after { bottom: -.9rem; color: var(--sage); }
+
+  .verse { font-size: clamp(1.45rem, 4.2vw, 2.2rem); line-height: 1.55; font-style: italic; font-weight: 400; }
+  .ref { margin-top: 1.5rem; font-size: 1.25rem; font-weight: 600; letter-spacing: .12em; color: var(--gold); }
+  .version { font-size: .8rem; letter-spacing: .25em; text-transform: uppercase; color: #9a8a97; margin-top: .35rem; }
+
+  .loading { color: #9a8a97; font-style: italic; }
+  .error { font-size: 1.1rem; }
+  button.retry {
+    margin-top: 1rem; font: inherit; font-size: 1rem; padding: .5rem 1.4rem; border-radius: 999px;
+    border: 1px solid var(--rose); background: var(--blush); color: var(--ink); cursor: pointer;
+  }
+  button.retry:hover { background: var(--rose); color: #fff; }
+
+  footer { position: relative; z-index: 1; margin-top: 2rem; font-size: .85rem; color: #8b7a88; text-align: center; }
+  footer a { color: inherit; }
+  @media (prefers-reduced-motion: reduce) { .petal { display: none; } }
+</style>
+</head>
+<body>
+
+<!-- Corner flowers (reused) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="bloom">
+      <g fill="#f4b6c8" stroke="#e8a0b4" stroke-width="1">
+        <ellipse cx="0" cy="-16" rx="9" ry="16"/>
+        <ellipse cx="0" cy="-16" rx="9" ry="16" transform="rotate(72)"/>
+        <ellipse cx="0" cy="-16" rx="9" ry="16" transform="rotate(144)"/>
+        <ellipse cx="0" cy="-16" rx="9" ry="16" transform="rotate(216)"/>
+        <ellipse cx="0" cy="-16" rx="9" ry="16" transform="rotate(288)"/>
+      </g>
+      <circle r="7" fill="#f7d58a"/>
+    </g>
+    <g id="bloom2">
+      <g fill="#d9c6f0" stroke="#cdb8e8" stroke-width="1">
+        <ellipse cx="0" cy="-12" rx="6" ry="12"/>
+        <ellipse cx="0" cy="-12" rx="6" ry="12" transform="rotate(60)"/>
+        <ellipse cx="0" cy="-12" rx="6" ry="12" transform="rotate(120)"/>
+        <ellipse cx="0" cy="-12" rx="6" ry="12" transform="rotate(180)"/>
+        <ellipse cx="0" cy="-12" rx="6" ry="12" transform="rotate(240)"/>
+        <ellipse cx="0" cy="-12" rx="6" ry="12" transform="rotate(300)"/>
+      </g>
+      <circle r="5" fill="#fff3c4"/>
+    </g>
+    <g id="corner">
+      <path d="M0 40 C 60 40, 90 90, 150 90 S 230 140, 260 200" fill="none" stroke="#a9c9a4" stroke-width="3"/>
+      <path d="M40 0 C 40 60, 90 80, 90 140 S 140 220, 200 260" fill="none" stroke="#a9c9a4" stroke-width="3"/>
+      <g fill="#bfdcb9">
+        <ellipse cx="70" cy="62" rx="16" ry="7" transform="rotate(25 70 62)"/>
+        <ellipse cx="120" cy="86" rx="16" ry="7" transform="rotate(-20 120 86)"/>
+        <ellipse cx="190" cy="118" rx="16" ry="7" transform="rotate(35 190 118)"/>
+        <ellipse cx="56" cy="90" rx="7" ry="16" transform="rotate(-15 56 90)"/>
+        <ellipse cx="86" cy="170" rx="7" ry="16" transform="rotate(20 86 170)"/>
+        <ellipse cx="130" cy="210" rx="7" ry="16" transform="rotate(-25 130 210)"/>
+      </g>
+      <use href="#bloom" x="50" y="50" transform="scale(1.3)" />
+      <use href="#bloom2" x="150" y="45" />
+      <use href="#bloom2" x="45" y="150" />
+      <use href="#bloom" x="190" y="150" transform="translate(0 0) scale(.9)" />
+      <use href="#bloom" x="110" y="120" transform="scale(.7)" />
+    </g>
+  </defs>
+</svg>
+<svg class="flora tl" viewBox="0 0 300 300" aria-hidden="true"><use href="#corner"/></svg>
+<svg class="flora tr" viewBox="0 0 300 300" aria-hidden="true"><use href="#corner"/></svg>
+<svg class="flora bl" viewBox="0 0 300 300" aria-hidden="true"><use href="#corner"/></svg>
+<svg class="flora br" viewBox="0 0 300 300" aria-hidden="true"><use href="#corner"/></svg>
+
+<main>
+  <h1 class="eyebrow">Verse of the Day</h1>
+  <p class="date" id="date"></p>
+
+  <section class="card" aria-live="polite">
+    <p class="verse loading" id="verse">Gathering today's verse…</p>
+    <p class="ref" id="ref"></p>
+    <p class="version" id="version"></p>
+  </section>
+</main>
+
+<footer>
+  Scripture from the Berean Standard Bible · Powered by
+  <a href="https://developers.youversion.com/" target="_blank" rel="noopener">YouVersion Platform</a>
+</footer>
+
+<script>
+(() => {
+  const APP_KEY  = "bS58GAixkPHNBv789dTxCg3wbUps711lJzoTQjVztsgbCEjL";
+  const API      = "https://api.youversion.com/v1";
+  const BIBLE_ID = 3034; // Berean Standard Bible (BSB)
+
+  const $ = id => document.getElementById(id);
+  const headers = { "X-YVP-App-Key": APP_KEY, "Accept": "application/json" };
+
+  async function get(path) {
+    const res = await fetch(API + path, { headers });
+    if (!res.ok) throw new Error(path + " → HTTP " + res.status);
+    return res.json();
+  }
+
+  const today = new Date();
+  $("date").textContent = today.toLocaleDateString(undefined,
+    { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+
+  function dayOfYear(d) {
+    const start = new Date(d.getFullYear(), 0, 0);
+    return Math.floor((d - start - (d.getTimezoneOffset() - start.getTimezoneOffset()) * 60000) / 86400000);
+  }
+
+  const clean = t => String(t).replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
+
+  async function load() {
+    const verse = $("verse");
+    verse.className = "verse loading";
+    verse.textContent = "Gathering today's verse…";
+    $("ref").textContent = $("version").textContent = "";
+    try {
+      const votd = await get("/verse_of_the_days/" + dayOfYear(today));
+      const usfm = votd.passage_id || votd.usfm ||
+        (votd.passage_ids && votd.passage_ids[0]) ||
+        (votd.verse && (votd.verse.usfm || votd.verse.passage_id)) ||
+        (votd.passage && votd.passage.id);
+      if (!usfm) throw new Error("No passage in Verse of the Day response");
+
+      const p = await get("/bibles/" + BIBLE_ID + "/passages/" + encodeURIComponent(usfm) + "?format=text");
+      verse.className = "verse";
+      verse.textContent = "“" + clean(p.content || p.text) + "”";
+      $("ref").textContent = p.reference || p.human_reference || usfm;
+      $("version").textContent = "BSB";
+    } catch (e) {
+      console.error(e);
+      verse.className = "verse error";
+      verse.innerHTML = "We couldn't load today's verse just now.<br>";
+      const b = document.createElement("button");
+      b.className = "retry"; b.textContent = "Try again"; b.onclick = load;
+      verse.appendChild(b);
+    }
+  }
+  load();
+
+  // Falling petals
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const colors = ["#f4b6c8", "#e8a0b4", "#d9c6f0", "#fbd5dd", "#f7d58a"];
+    for (let i = 0; i < 14; i++) {
+      const p = document.createElement("div");
+      p.className = "petal";
+      p.style.left = Math.random() * 100 + "vw";
+      p.style.background = colors[i % colors.length];
+      p.style.animationDuration = 14 + Math.random() * 14 + "s";
+      p.style.animationDelay = -Math.random() * 25 + "s";
+      p.style.transform = "scale(" + (0.7 + Math.random() * 0.8) + ")";
+      document.body.appendChild(p);
+    }
+  }
+})();
+</script>
+</body>
+</html>
